@@ -89,8 +89,8 @@ def generateGraph(mdry2, mpropt, isp2, thr2, mdry1, isp1, thr1, rname):
     plt.colorbar(conts,ax=ax)
     ax.yaxis.set_major_locator(ticker.MultipleLocator(0.5))
     ax.yaxis.set_minor_locator(ticker.MultipleLocator(0.1))
-    ax.xaxis.set_major_locator(ticker.MultipleLocator(10))
-    ax.xaxis.set_minor_locator(ticker.MultipleLocator(1))
+    ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
+    ax.xaxis.set_minor_locator(ticker.MultipleLocator(0.1))
     
     
     plt.show()
