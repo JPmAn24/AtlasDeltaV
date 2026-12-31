@@ -1,13 +1,25 @@
 # -*- coding: utf-8 -*-
 """
-Spyder Editor
 
-This is a temporary script file.
+Atlas Delta V Map Generator
+
+A generator for Delta V maps for the Atlas family of rockets (or others with the stage-and-a-half design)
+
+The included generateGraph function generates the map when run. The arguments for that function are as follows:
+
+mdry2: Dry mass of the entire stage WITHOUT the booster skirt attached (t)
+mpropt: Total propellant mass for the stage (t)
+isp2: Vacuum Isp of the stage without the booster skirt (s)
+thr2: Vacuum thrust of the stage without the booster (kN)
+mdry1: Dry mass of the entire stage WITH the booster skirt still attached (t)
+isp1: Vacuum Isp of the stage including the booster skirt (s)
+thr1: Vacuum thrust of the stage including the booster skirt (kN)
+rname: Name of stage (for the title of the graph)
+
 """
 
 import numpy as np
 from matplotlib import pyplot as plt
-import matplotlib as mpl
 from matplotlib import patheffects
 
 from matplotlib import ticker
@@ -39,8 +51,7 @@ def generateGraph(mdry2, mpropt, isp2, thr2, mdry1, isp1, thr1, rname):
     
     maxPayload = (thr1 / g0) - (mdry1 + mpropt)
     
-    # mpy = np.linspace(0,maxPayload,100)
-    mpy = np.linspace(0,100,100)
+    mpy = np.linspace(0,maxPayload,100)
     rprop = np.linspace(0,1,100)
     
     mpys, rprops = np.meshgrid(mpy, rprop)
@@ -69,8 +80,7 @@ def generateGraph(mdry2, mpropt, isp2, thr2, mdry1, isp1, thr1, rname):
             ]
         )
     ax.grid()
-    # ax.set_xlim(0,np.ceil(maxPayload))
-    ax.set_xlim(0, 100)
+    ax.set_xlim(0,np.ceil(maxPayload))
     ax.set_xlabel("payload mass (t)")
     ax.set_ylim(min(lowerTWR),7)
     ax.set_ylabel("TWR at booster skirt jettison [G]")
@@ -86,7 +96,6 @@ def generateGraph(mdry2, mpropt, isp2, thr2, mdry1, isp1, thr1, rname):
     plt.show()
 
 if __name__ == '__main__':
-    # generateGraph(1.886, 23, 311, 99.5, 6.186, 293.8, 515.3, "Atlas LV-3A")
-    # generateGraph(1.851, 22.3, 313.8, 104.6, 6.151, 296.9, 580, "Atlas SLV-3B")
-    # generateGraph(2.286, 31, 313.8, 104.6, 6.586, 298, 626.6, "Atlas II")
-    generateGraph(65.8, 468.75, 304, 1944, 125.525, 304, 9720, "Saturn V-B")
+    generateGraph(1.886, 23, 311, 99.5, 6.186, 293.8, 515.3, "Atlas LV-3A")
+    generateGraph(1.851, 22.3, 313.8, 104.6, 6.151, 296.9, 580, "Atlas SLV-3B/C/D")
+    generateGraph(2.286, 31, 313.8, 104.6, 6.586, 298, 626.6, "Atlas II")
